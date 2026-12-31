@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
+import mongoose from 'mongoose';
 const { Schema, model } = mongoose;
 const text = { type: String, required: true, trim: true };
 export const User = model('User', new Schema({ name: text, email: { ...text, unique: true, lowercase: true }, password: text, role: { type: String, default: 'user' } }));
