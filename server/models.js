@@ -1,5 +1,9 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 const { Schema, model } = mongoose;
 const text = { type: String, required: true, trim: true };
 export const User = model('User', new Schema({ name: text, email: { ...text, unique: true, lowercase: true }, password: text, role: { type: String, default: 'user' } }));
